@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background-color: teal;
+        min-height: 100vh;
+      }
+      .books-list {
+        display: grid;
+        grid-auto-flow: column;
+        gap: 20px;
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+      }
+
+      .card {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+        width: 340px;
+        min-height: 200px;
+        background-color: goldenrod;
+        border-radius: 4px;
+        border: 1px solid black;
+        scroll-snap-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        main {
+          background-color: gold;
+          width: 100%;
+
+          flex: 1;
+        }
+      }
+
+      .card-img {
+        width: 100px;
+        object-fit: cover;
+      }
+    </style>
+
+    <script defer src="./data.js"></script>
+  </head>
+  <body>
+    <h1>Hello World</h1>
+
+    <div class="books-list">
+      <template>
+        <div class="card">
+          <header>A Card</header>
+          <main>
+            <p>This is a card</p>
+            <img src="https://picsum.photos/200/300" alt="" />
+          </main>
+          <footer>Card Footer</footer>
+        </div>
+      </template>
+    </div>
+  </body>
+</html>
